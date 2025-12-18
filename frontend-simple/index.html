@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Multilingual Chat System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>🌐 Distributed Multilingual Chat System</h1>
+            <p class="subtitle">REST API Gateway + gRPC Microservices | Real-time Translation Demo</p>
+        </header>
+
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <h2>Language Settings</h2>
+            <div class="selector-row">
+                <div class="selector-group">
+                    <label>Current User:</label>
+                    <select id="currentUser">
+                        <option value="user1">User 1</option>
+                        <option value="user2">User 2</option>
+                        <option value="user3">User 3</option>
+                        <option value="user4">User 4</option>
+                    </select>
+                </div>
+
+                <div class="selector-group">
+                    <label>Target Language:</label>
+                    <select id="targetLanguage">
+                        <option value="ur">Urdu (ur)</option>
+                        <option value="fr">French (fr)</option>
+                        <option value="es">Spanish (es)</option>
+                        <option value="en">English (en)</option>
+                    </select>
+                </div>
+
+                <button onclick="setLanguage()" class="set-language-btn">Set Language</button>
+            </div>
+            <div id="languageStatus" class="status-message" style="display: none;"></div>
+        </div>
+
+        <!-- Chat Window -->
+        <div class="chat-window">
+            <div class="chat-header">
+                <h2>💬 Multilingual Chat</h2>
+                <div class="user-selectors">
+                    <div class="user-selector-group">
+                        <label>From:</label>
+                        <select id="sender">
+                            <option value="user1">User 1</option>
+                            <option value="user2">User 2</option>
+                            <option value="user3">User 3</option>
+                            <option value="user4">User 4</option>
+                        </select>
+                    </div>
+                    <span class="arrow-separator">→</span>
+                    <div class="user-selector-group">
+                        <label>To:</label>
+                        <select id="receiver">
+                            <option value="user2" selected>User 2</option>
+                            <option value="user1">User 1</option>
+                            <option value="user3">User 3</option>
+                            <option value="user4">User 4</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="messagesContainer" class="messages-container">
+                <div class="empty-state">
+                    <p>No messages yet. Start a conversation!</p>
+                    <p class="hint">💡 Set language preferences first, then send messages</p>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-section">
+                    <label class="input-label">📝 Text Message</label>
+                    <div class="input-row">
+                        <input type="text" id="textMessage" placeholder="Type your message here..." onkeypress="handleKeyPress(event, 'text')">
+                        <button onclick="sendText()" class="send-btn text-btn">Send Text</button>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <label class="input-label">🎤 Audio Message (Base64)</label>
+                    <div class="input-row">
+                        <input type="text" id="audioMessage" placeholder="Enter Base64 audio data (e.g., aGVsbG8=)" onkeypress="handleKeyPress(event, 'audio')">
+                        <button onclick="sendAudio()" class="send-btn audio-btn">Send Audio</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="tech-stack">
+                    <strong>Tech Stack:</strong> HTML + Vanilla JS + Express + gRPC + Protocol Buffers
+                </div>
+                <div class="footer-note">
+                    💡 Set language preferences for users, then send text or audio messages to see translation + metrics
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

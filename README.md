@@ -32,6 +32,16 @@ chat-system/
 │   └── package.json
 ├── client/
 │   └── client.js
+├── frontend/           (NEW - React UI)
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── LanguageSelector.js
+│   │   │   ├── ChatWindow.js
+│   │   │   └── MessageItem.js
+│   │   ├── App.js
+│   │   └── index.js
+│   └── package.json
 └── README.md
 ```
 
@@ -53,7 +63,26 @@ npm install
 npm start
 ```
 
-Optionally run the CLI client in a fourth terminal:
+### Option 1: Simple HTML Frontend (No Build Required) ⚡ RECOMMENDED
+
+```powershell
+cd "chat-system/frontend-simple"
+start index.html
+```
+
+Or simply open `frontend-simple/index.html` in your browser. Works immediately without npm install!
+
+### Option 2: React Frontend (Requires npm install)
+
+```powershell
+cd "chat-system/frontend"
+npm install
+npm start
+```
+
+The React UI will open at http://localhost:3000 (note: if port 3000 is occupied by the API Gateway, React will prompt you to use 3001).
+
+### Option 2: CLI Client
 
 ```powershell
 cd "chat-system/client"
@@ -66,6 +95,7 @@ node client.js send-audio user1 user2 dummy
 API Gateway runs on port 3000.
 Translation Service runs on port 50051.
 Audio Service runs on port 50052.
+React Frontend runs on port 3000 or 3001.
 
 ## REST Endpoints (Postman-ready)
 
@@ -127,3 +157,17 @@ Sizes are measured as follows:
 - No database used; preferences stored in-memory in the API Gateway.
 - Client never calls gRPC directly.
 - All heavy logic resides in gRPC services.
+
+## React Frontend Features
+
+The React frontend provides:
+- **Language Selection**: Set language preferences for any user (user1-4) with target languages (ur, fr, es, en)
+- **Chat Interface**: Send text and audio messages between users with real-time display
+- **Metrics Display**: Each message shows:
+  - REST JSON request size
+  - gRPC request/response sizes
+  - Response time in milliseconds
+- **Visual Feedback**: Chat bubbles with sent/received styling, smooth animations, auto-scroll
+- **Responsive Design**: Works on desktop and mobile devices
+
+The frontend communicates exclusively via REST API with the API Gateway on http://localhost:3000.
